@@ -1,24 +1,22 @@
 # Bulk Craft
 
 A BepInEx mod for Obenseuer that cuts down the clicking for two everyday jobs:
-crafting the same recipe over and over, and filling or emptying liquid containers.
+crafting instant recipes, and filling or emptying liquid containers.
 
 ## Craft all
 
-Recipes at crafting stations get a **Craft all** button beside Craft. It keeps
+Recipes that take no time to make (Rollie, Mushroom Rollie, the e-cigarette
+refills, the plated meals) get a **Craft all** button beside Craft. It keeps
 crafting the selected recipe until the station runs out of ingredients. The
-button shows how many are done; click it again to stop.
+button shows the count so far; click it again to stop.
 
-- Recipes that take time (such as emptying petri dishes) take their normal time
-  for each craft. The next one starts as soon as a crafting slot is free, so keep
-  the station open. A station with several slots fills all of them.
 - Each craft is a normal craft. Failure chance, quality and skill gain are rolled
   for every one, exactly as if you'd clicked Craft that many times.
 - Output goes where the game puts it: into the station, then into your
   inventory. Craft all stops before anything would be dropped on the floor.
-- It stops if you close the station, pick another recipe, or the station has no
-  power to start the next craft. A craft already in progress is left to the game,
-  as if you'd started it by hand.
+- It stops if you close the station, pick another recipe, or the station stops
+  crafting (no power, or every crafting slot busy).
+- Recipes that take time don't get the button.
 
 ## Bulk Fill and Bulk Unfill
 

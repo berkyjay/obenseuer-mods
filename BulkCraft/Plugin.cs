@@ -42,13 +42,13 @@ internal static class AddCraftAllButton
     }
 }
 
-// Counts the crafts a Craft all run finishes, and how many failed.
+// Counts the crafts a Craft all run makes, and how many failed.
 [HarmonyPatch(typeof(CraftingBase), "CreateItems")]
 internal static class CountCrafts
 {
-    private static void Postfix(CraftingBase __instance, Recipe recipe, bool __result)
+    private static void Postfix(CraftingBase __instance, bool __result)
     {
-        if (CraftAll.Running != null && __instance == CraftAll.Running && recipe.ID == CraftAll.RecipeId)
+        if (CraftAll.Running != null && __instance == CraftAll.Running)
         {
             CraftAll.Crafts++;
             if (!__result)
