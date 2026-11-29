@@ -1,6 +1,7 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace BulkCraft;
 
@@ -10,7 +11,7 @@ internal static class Ui
     // The copy mustn't keep the original's Relay: that's a saved object, and a clone would write a
     // second save entry under the same GUID. Its click also went through that Relay, so the
     // button's click event is replaced too.
-    internal static RectTransform CloneButton(GameObject source, string name, Action click)
+    internal static RectTransform CloneButton(GameObject source, string name, Action click, Action down = null)
     {
         GameObject clone = UnityEngine.Object.Instantiate(source, source.transform.parent);
         clone.name = name;
@@ -25,6 +26,10 @@ internal static class Ui
             if (!wired)
             {
                 button.onClick.AddListener(() => click());
+                if (down != null)
+                {
+                    button.gameObject.AddComponent<PointerDown>().Action = down;
+                }
                 wired = true;
             }
         }
@@ -71,5 +76,19 @@ internal static class Ui
     {
         Plugin.Log.LogInfo($"{title}: {message}");
         Notifications.instance?.CreateNotification(title, message);
+    }
+}
+
+// Runs an action when the mouse button goes down, before any click.
+internal sealed class PointerDown : MonoBehaviour, IPointerDownHandler
+{
+    internal Action Action;
+
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        if (eventData.button == PointerEventData.InputButton.Left)
+        {
+            Action?.Invoke();
+        }
     }
 }
