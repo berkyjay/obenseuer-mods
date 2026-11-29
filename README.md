@@ -12,6 +12,7 @@ what it does, or Download for its zip.
 | [Harvest All Button](HarvestAllButton/README.md) | 0.2.3 | One-click Harvest and Replant on every planter you own | [Download](https://github.com/berkyjay/obenseuer-mods/releases/tag/harvest-all-button-v0.2.3) |
 | [Notification Log](NotificationLog/README.md) | 0.1.0 | A Log tab in the game menu that keeps past notifications | [Download](https://github.com/berkyjay/obenseuer-mods/releases/tag/notification-log-v0.1.0) |
 | [Status Icon Timing](StatusIconTiming/README.md) | 0.2.0 | Need icons appear later, at 66 out of 100 instead of 33, and the Character tab shows every status icon | [Download](https://github.com/berkyjay/obenseuer-mods/releases/tag/status-icon-timing-v0.2.0) |
+| [Station Recipes](StationRecipes/README.md) | 0.1.0 | Crafting stations list all of their recipes, greyed out when you can't make them | [Download](https://github.com/berkyjay/obenseuer-mods/releases/tag/station-recipes-v0.1.0) |
 | [Sweep Transfer](SweepTransfer/README.md) | 0.1.0 | Hold a key and sweep the mouse over items to move them between your inventory and a container | [Download](https://github.com/berkyjay/obenseuer-mods/releases/tag/sweep-transfer-v0.1.0) |
 | [Trash Bin Emptier](TrashBinEmptier/README.md) | 0.1.0 (pre-release) | Placed Trash Bins empty themselves once a day; Green Dumpsters always keep what's in them | [Download](https://github.com/berkyjay/obenseuer-mods/releases/tag/trash-bin-emptier-v0.1.0) |
 | [Resource Ledger](ResourceLedger/README.md) | 0.1.0 | A web page showing where your tenement resources are and what each renovation needs, plus a recipe book. Not a BepInEx mod: it needs a small home server | [Download](https://github.com/berkyjay/obenseuer-mods/releases/tag/resource-ledger-v0.1.0) |
@@ -31,10 +32,10 @@ delete its folder from `BepInEx\plugins\`.
 
 ## Compatibility
 
-The mods are built for BepInEx 6 be.791 (Unity Mono). Status Icon Timing and Sweep
-Transfer are built against game version 0.5.19, the others against 0.5.17.
-Notification Log has been played on 0.5.17, and Status Icon Timing and Sweep
-Transfer since then. Harvest All Button has been played on 0.5.16 and its code
+The mods are built for BepInEx 6 be.791 (Unity Mono). Station Recipes, Status Icon
+Timing and Sweep Transfer are built against game version 0.5.19, the others against
+0.5.17. Notification Log has been played on 0.5.17, and Station Recipes, Status Icon
+Timing and Sweep Transfer since then. Harvest All Button has been played on 0.5.16 and its code
 checked against 0.5.17. Trash Bin Emptier is new and hasn't had much play yet.
 
 A game update can break any mod. If something stops working, look in
