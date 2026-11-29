@@ -81,6 +81,28 @@ internal static class ListEveryRecipe
     }
 }
 
+// The game shows a recipe with everything it needs inside as makeable even when the station lacks
+// its required modifiers (its Craft button is disabled). Grey that one out too. CreateButton's
+// missingIngredients is the greyed-out style that the game also uses for too little skill.
+[HarmonyPatch(typeof(RecipeListUI), nameof(RecipeListUI.CreateButton))]
+internal static class GreyWrongStation
+{
+    private static void Prefix(Recipe recipe, CraftingBase activeCraftingBase, bool disabled, ref bool missingIngredients)
+    {
+        try
+        {
+            if (!disabled && Plugin.Covers(activeCraftingBase) && !RecipeInfoUI.CheckModifiers(recipe, activeCraftingBase.ModifiersWithUpgrades))
+            {
+                missingIngredients = true;
+            }
+        }
+        catch (Exception exception)
+        {
+            Plugin.Log.LogError(exception);
+        }
+    }
+}
+
 // Says why a recipe stays greyed out with everything it needs inside.
 [HarmonyPatch(typeof(RecipeInfoUI), nameof(RecipeInfoUI.ShowRecipe))]
 internal static class SayNotLearned
