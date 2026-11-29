@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>StationRecipes</AssemblyName>
+    <RootNamespace>StationRecipes</RootNamespace>
+    <Product>Station Recipes</Product>
+    <Description>Every crafting station lists all of its recipes, greyed out when they can't be made.</Description>
+    <Version>0.1.0</Version>
+    <BepInExPluginGuid>berkyjay.obenseuer.stationrecipes</BepInExPluginGuid>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Unity.TextMeshPro" HintPath="$(ManagedDir)\Unity.TextMeshPro.dll" Private="false" />
+  </ItemGroup>
+</Project>
