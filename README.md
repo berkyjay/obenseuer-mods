@@ -9,6 +9,7 @@ what it does, or Download for its zip.
 
 | Mod | Version | What it does | |
 |---|---|---|---|
+| [Barrel Contents](BarrelContents/README.md) | 0.1.0 | Looking at a barrel or tank shows which liquid is in it and how much | [Download](https://github.com/berkyjay/obenseuer-mods/releases/tag/barrel-contents-v0.1.0) |
 | [Harvest All Button](HarvestAllButton/README.md) | 0.2.3 | One-click Harvest and Replant on every planter you own | [Download](https://github.com/berkyjay/obenseuer-mods/releases/tag/harvest-all-button-v0.2.3) |
 | [Notification Log](NotificationLog/README.md) | 0.1.0 | A Log tab in the game menu that keeps past notifications | [Download](https://github.com/berkyjay/obenseuer-mods/releases/tag/notification-log-v0.1.0) |
 | [Status Icon Timing](StatusIconTiming/README.md) | 0.2.0 | Need icons appear later, at 66 out of 100 instead of 33, and the Character tab shows every status icon | [Download](https://github.com/berkyjay/obenseuer-mods/releases/tag/status-icon-timing-v0.2.0) |
@@ -32,10 +33,10 @@ delete its folder from `BepInEx\plugins\`.
 
 ## Compatibility
 
-The mods are built for BepInEx 6 be.791 (Unity Mono). Station Recipes, Status Icon
-Timing and Sweep Transfer are built against game version 0.5.19, the others against
-0.5.17. Notification Log has been played on 0.5.17, and Station Recipes, Status Icon
-Timing and Sweep Transfer since then. Harvest All Button has been played on 0.5.16 and its code
+The mods are built for BepInEx 6 be.791 (Unity Mono). Barrel Contents, Station
+Recipes, Status Icon Timing and Sweep Transfer are built against game version 0.5.19,
+the others against 0.5.17. Notification Log has been played on 0.5.17, and Barrel
+Contents, Station Recipes, Status Icon Timing and Sweep Transfer since then. Harvest All Button has been played on 0.5.16 and its code
 checked against 0.5.17. Trash Bin Emptier is new and hasn't had much play yet.
 
 A game update can break any mod. If something stops working, look in
