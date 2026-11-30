@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>BarrelContents</AssemblyName>
+    <RootNamespace>BarrelContents</RootNamespace>
+    <Product>Barrel Contents</Product>
+    <Description>Looking at a barrel or tank shows which liquid is in it and how much.</Description>
+    <Version>0.1.0</Version>
+    <BepInExPluginGuid>berkyjay.obenseuer.barrelcontents</BepInExPluginGuid>
+  </PropertyGroup>
+</Project>
