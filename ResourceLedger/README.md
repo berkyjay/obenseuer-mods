@@ -13,6 +13,7 @@ and unzip it anywhere on the PC with the game, or use the files in this folder.
 
 - **Where it is:** every tenement resource you've collected, listed by item and by
   container, across your placed storage, contractor chests and what you carry.
+- **Finished with:** items no unfinished renovation needs are greyed out.
 - **Search:** searching for an item opens its row to show where it's stored, every
   renovation it's used in (finished ones greyed out), and how many all the
   unfinished ones need in total. Click a renovation to select it.

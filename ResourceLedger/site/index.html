@@ -112,6 +112,8 @@ th.contractor { color: var(--brass); }
 td.contractor { background: var(--brass-soft); }
 td.nil { color: var(--line); }
 tr.none td:first-child, tr.none td.total { color: var(--muted); }
+tr.spent td, tr.spent .row-btn { color: var(--finished); }
+tr.spent .row-btn:hover { color: var(--accent); }
 tr.section td { font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); text-align: left; background: var(--bg); padding-top: 12px; }
 tr.section td:first-child { background: var(--bg); }
 .row-btn { all: unset; cursor: pointer; }
@@ -473,7 +475,10 @@ function itemRows(list, tbody, plan) {
     b.setAttribute("aria-expanded", String(open));
     b.onclick = () => { flip(found ? state.shut : state.open); renderLedger(); };
     const line = plan && plan.lines[item.id];
-    const tr = el("tr", { className: line ? "need-" + line.state : item.total ? "" : "none" }, el("td", {}, b));
+    // Greyed once every renovation that uses it is finished.
+    const spent = !D.renovations.some(r => r.done < r.total && r.needs[item.id]);
+    const tr = el("tr", { className: line ? "need-" + line.state : spent ? "spent" : item.total ? "" : "none" }, el("td", {}, b));
+    if (spent && !line) tr.title = "No unfinished renovation needs this";
     if (plan) tr.append(el("td", { className: "need-cell", textContent: line ? fmt(line.need) : "" }),
       el("td", { className: "status", textContent: line ? line.text : "" }));
     tr.append(el("td", { className: "total", textContent: fmt(item.total) }));
@@ -547,6 +552,7 @@ function renderNotes() {
   const lines = [
     "Counted: storage furniture you've placed, the contractor resource chests, built-in storage in your apartment, and what you carry.",
     "An item is a resource if the game tags it Tenement Resource. Renovations also require a few untagged items, so those are listed separately.",
+    "Greyed items are no longer needed: every renovation that uses them is finished.",
     "Choosing a renovation moves its materials to the top. Red means you own too little in total. Amber means you own enough, but it needs moving to the contractor's chest or into what you carry.",
     "Clicking a contractor does the same for all their unfinished renovations: how much is already in their chest, and how much still needs transferring. Available now narrows it to the next tier up wherever one could start today.",
     `Not counted: ${fmt(D.heaterFuel)} firewood already loaded in apartment heaters, ${fmt(D.residentStock)} units in residents' apartments, shop stock, and loot you haven't picked up.`,
