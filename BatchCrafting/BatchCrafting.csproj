@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>BatchCrafting</AssemblyName>
+    <RootNamespace>BatchCrafting</RootNamespace>
+    <Product>Batch Crafting</Product>
+    <Description>Stage several crafts of a recipe at once, and let hands-on stations keep crafting after you walk away.</Description>
+    <Version>0.1.0</Version>
+    <BepInExPluginGuid>berkyjay.obenseuer.batchcrafting</BepInExPluginGuid>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Unity.TextMeshPro" HintPath="$(ManagedDir)\Unity.TextMeshPro.dll" Private="false" />
+  </ItemGroup>
+</Project>
