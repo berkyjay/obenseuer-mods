@@ -1,0 +1,41 @@
+Name:     Station Recipes
+Version:  0.1.0
+Category: User Interface (or the nearest the game has, e.g. Crafting)
+File:     dist\StationRecipes-0.1.0.zip  (Main file, version 0.1.0)
+Requirement (off-site): BepInEx 6 (Unity Mono x64, bleeding edge)
+          https://builds.bepinex.dev/projects/bepinex_be
+
+Summary:
+Every crafting station lists all of its recipes, greyed out when you can't make them yet, so you can read ingredients, skill and fail chance before you have everything. Needs BepInEx 6.
+
+Description (BBCode):
+-----
+The unmodded game shows a recipe at a station only when everything it needs is already inside, or when you've learned it or made it before. A station you've never used can look as if it has no recipes at all.
+
+With this mod the rest of the station's recipes are in the list too, greyed out, after the ones the game shows:
+
+[list]
+[*]Click a greyed-out recipe to read its ingredients, time, skill, fail chance and result. Its Craft or Start button stays disabled until you can make it.
+[*]Recipes you still have to learn are at the end and say "Not learned".
+[*]Recipes the station isn't good enough for are listed too. Their required modifiers are in red.
+[*]Recipes you can make are still at the top, as before.
+[/list]
+It covers crafting stations and the ones you load and start (kettles, stills, fermenting containers, the Chemical Reactor). Planters are unchanged. It changes only the list: what you can make, and how, is the same.
+
+It has no settings.
+
+[size=4][b]Requirements[/b][/size]
+BepInEx 6, Unity Mono x64 build. Built for BepInEx 6 be.791 and game version 0.5.19.
+
+[size=4][b]Installing[/b][/size]
+[list=1]
+[*]If you don't have BepInEx yet, download the Unity Mono x64 build of BepInEx 6 from the [url=https://builds.bepinex.dev/projects/bepinex_be]bleeding edge builds[/url] and unzip it into the game folder. Run the game once so BepInEx creates its folders, then close it.
+[*]Unzip this mod into the game folder, so the DLL ends up in [b]BepInEx\plugins\StationRecipes\[/b].
+[/list]
+To remove it, delete [b]BepInEx\plugins\StationRecipes\[/b].
+
+[size=4][b]Notes[/b][/size]
+This is an unofficial mod, not affiliated with or supported by Loiste Interactive, so please don't report problems with it to the developers. A game update can break it: if something stops working, check [b]BepInEx\LogOutput.log[/b] and remove the mod until it's fixed.
+
+Source code: [url=https://github.com/berkyjay/obenseuer-mods]github.com/berkyjay/obenseuer-mods[/url]
+-----
