@@ -15,9 +15,10 @@ When the batch finishes, each of the N crafts gets its own roll for failure,
 quality and skill gain, exactly as if you'd made them one at a time. A
 notification says how many were made and how many failed.
 
-- The station has to have room for the whole batch's output before it starts,
-  counting whatever a failure would give, because it may finish while you're
-  away and the game drops anything that doesn't fit on the floor.
+- Pick a number the station has room for. The output goes where the game puts
+  any craft's: into the station, then into your inventory if you're at the
+  station, otherwise onto the floor beside it. Items that don't stack, such as
+  Yeast Strain, take one slot each.
 - A batch is saved like any other craft in progress, so it carries on through
   saving, loading and leaving the map.
 - Recipes that fill liquid containers don't get the button, nor do the Chemical

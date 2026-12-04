@@ -18,6 +18,10 @@ namespace BatchCrafting;
 // - fullyGrownAge holds -N. The game only sets that field when an ingredient is an animal and only
 //   reads it at planters, so a negative value never comes from the game.
 // Without this mod, a batch in progress would finish as a single craft.
+//
+// There's no space check: the player picks how many. The output goes where
+// the game puts any craft's: the station, then the player's inventory if they're at it, then the
+// floor by the station.
 internal static class Batch
 {
     private static readonly AccessTools.FieldRef<CraftingBase, Recipe> SelectedRecipe =
@@ -100,10 +104,6 @@ internal static class Batch
         {
             return $"Not enough ingredients for {count} crafts";
         }
-        if (!OutputsFit(station, recipe, count))
-        {
-            return $"Not enough room in the {station.ManuName} for the output of {count} crafts. Pick a smaller number or empty it";
-        }
         List<CraftInProgress> crafts = Crafts(station);
         int before = crafts.Count;
         Starting = station;
@@ -123,59 +123,6 @@ internal static class Batch
         CraftInProgress craft = crafts[crafts.Count - 1];
         Ui.Tell("Batch crafting", $"{station.ManuName}: {count} × {recipe.Name} started, {Ui.Duration(craft.timer?.timeInSeconds ?? 0)}");
         return null;
-    }
-
-    // Whether the output of count crafts fits in the station, counting for each item the larger of
-    // what success and failure give. Only the station counts: the batch may finish while the player
-    // is away, and the game then drops what doesn't fit on the floor.
-    private static bool OutputsFit(manufacturing station, Recipe recipe, int count)
-    {
-        Storage storage = station.OutputStorage ?? station.InputOutputStorage;
-        if (storage == null || storage.Slots == null)
-        {
-            return false;
-        }
-        Dictionary<Item, float> worst = new Dictionary<Item, float>();
-        foreach (KeyValuePair<Item, float> output in (recipe.Output ?? new Dictionary<Item, float>()).Concat(recipe.OutputFail ?? new Dictionary<Item, float>()))
-        {
-            if (output.Key != null)
-            {
-                worst[output.Key] = Mathf.Max(worst.TryGetValue(output.Key, out float seen) ? seen : 0f, output.Value);
-            }
-        }
-        HashSet<SlotController> claimed = new HashSet<SlotController>();
-        foreach (KeyValuePair<Item, float> output in worst)
-        {
-            Item item = output.Key;
-            int remaining = Mathf.Max(1, Mathf.CeilToInt(output.Value)) * count;
-            object[] meta = item.CloneMeta();
-            foreach (SlotController slot in storage.Slots)
-            {
-                if (slot == null || claimed.Contains(slot))
-                {
-                    continue;
-                }
-                bool wasEmpty = slot.itemStack.IsEmpty();
-                SlotController.SlotHasSpaceForItem(item, slot, slot.itemStack, out int left, -1, remaining, 0, meta);
-                if (left < remaining)
-                {
-                    if (wasEmpty)
-                    {
-                        claimed.Add(slot);
-                    }
-                    remaining = left;
-                }
-                if (remaining <= 0)
-                {
-                    break;
-                }
-            }
-            if (remaining > 0)
-            {
-                return false;
-            }
-        }
-        return true;
     }
 
     internal static int CountOf(CraftingBase.CraftingInputData inputData) =>

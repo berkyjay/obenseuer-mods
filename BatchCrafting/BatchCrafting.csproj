@@ -4,7 +4,7 @@
     <RootNamespace>BatchCrafting</RootNamespace>
     <Product>Batch Crafting</Product>
     <Description>Stage several crafts of a recipe at once, and let hands-on stations keep crafting after you walk away.</Description>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <BepInExPluginGuid>berkyjay.obenseuer.batchcrafting</BepInExPluginGuid>
   </PropertyGroup>
   <ItemGroup>

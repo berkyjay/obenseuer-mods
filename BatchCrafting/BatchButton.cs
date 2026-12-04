@@ -8,14 +8,12 @@ namespace BatchCrafting;
 // ingredients allow at least two crafts.
 internal sealed class BatchButton : MonoBehaviour
 {
-    private const float Gap = 4f;
-
     // 0 stands for Max.
     internal static readonly int[] Sizes = { 2, 3, 5, 10, 0 };
 
     private RecipeInfoUI info;
     private RectTransform button;
-    private Vector2 fullSize;
+    private SlotSplit split;
     private bool eligible;
 
     internal static BatchButton For(RecipeInfoUI info)
@@ -34,15 +32,16 @@ internal sealed class BatchButton : MonoBehaviour
     internal void Shown(Recipe recipe)
     {
         button = null;
+        split = null;
         manufacturing station = CraftingBase.currentCraftingBase as manufacturing;
         eligible = Batch.Eligible(station, recipe);
         if (!eligible || info.createButtonEnabled == null)
         {
             return;
         }
-        fullSize = ((RectTransform)info.createButtonEnabled.transform).sizeDelta;
         button = Ui.CloneButton(info.createButtonEnabled, "Craft batch button", Press, Cycle);
         button.gameObject.SetActive(false);
+        split = new SlotSplit(button, info.createButtonEnabled, info.createButtonDisabled, info.createButtonProgress);
         LateUpdate();
     }
 
@@ -82,7 +81,7 @@ internal sealed class BatchButton : MonoBehaviour
     // ingredients), so the split is checked every frame.
     private void LateUpdate()
     {
-        if (button == null || info == null)
+        if (button == null || split == null || info == null)
         {
             return;
         }
@@ -91,22 +90,10 @@ internal sealed class BatchButton : MonoBehaviour
             ? Batch.MaxCrafts(station)
             : 0;
         bool show = max >= 2;
-        float half = (fullSize.x - Gap) / 2f;
-        foreach (GameObject vanilla in new[] { info.createButtonEnabled, info.createButtonDisabled, info.createButtonProgress })
-        {
-            if (vanilla != null)
-            {
-                RectTransform rect = (RectTransform)vanilla.transform;
-                rect.sizeDelta = show ? new Vector2(half, fullSize.y) : fullSize;
-                rect.anchoredPosition = show ? new Vector2(-(half + Gap) / 2f, 0f) : Vector2.zero;
-            }
-        }
-        button.sizeDelta = new Vector2(half, fullSize.y);
-        button.anchoredPosition = new Vector2((half + Gap) / 2f, 0f);
         if (show)
         {
             Ui.SetLabel(button, Plugin.BatchSize.Value <= 0 ? $"Craft max ×{max}" : $"Craft ×{Chosen(max)}");
         }
-        Ui.SetActive(button, show);
+        split.Apply(show);
     }
 }
