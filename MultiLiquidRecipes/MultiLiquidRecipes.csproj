@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>MultiLiquidRecipes</AssemblyName>
+    <RootNamespace>MultiLiquidRecipes</RootNamespace>
+    <Product>Multi-Liquid Recipes</Product>
+    <Description>Recipes that make two or three liquids keep accepting containers that already hold those liquids.</Description>
+    <Version>0.1.0</Version>
+    <BepInExPluginGuid>berkyjay.obenseuer.multiliquidrecipes</BepInExPluginGuid>
+  </PropertyGroup>
+</Project>
