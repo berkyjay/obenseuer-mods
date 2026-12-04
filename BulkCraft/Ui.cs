@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -71,5 +72,103 @@ internal static class Ui
     {
         Plugin.Log.LogInfo($"{title}: {message}");
         Notifications.instance?.CreateNotification(title, message);
+    }
+}
+
+// Shares the recipe panel's Craft area between the game's Craft buttons and one extra button,
+// side by side. Sizes come from the area itself, and the game's buttons are put back exactly as
+// they were when the extra button isn't shown, so how the game anchors them doesn't matter.
+internal sealed class SlotSplit
+{
+    private const float Gap = 4f;
+
+    private struct Placement
+    {
+        internal RectTransform Rect;
+        internal Vector2 AnchorMin;
+        internal Vector2 AnchorMax;
+        internal Vector2 Pivot;
+        internal Vector2 SizeDelta;
+        internal Vector2 Position;
+    }
+
+    private static bool logged;
+
+    private readonly List<Placement> vanilla = new List<Placement>();
+    private readonly RectTransform extra;
+    private bool split;
+
+    internal SlotSplit(RectTransform extra, params GameObject[] buttons)
+    {
+        this.extra = extra;
+        foreach (GameObject button in buttons)
+        {
+            if (button != null)
+            {
+                RectTransform rect = (RectTransform)button.transform;
+                vanilla.Add(new Placement
+                {
+                    Rect = rect,
+                    AnchorMin = rect.anchorMin,
+                    AnchorMax = rect.anchorMax,
+                    Pivot = rect.pivot,
+                    SizeDelta = rect.sizeDelta,
+                    Position = rect.anchoredPosition
+                });
+            }
+        }
+        if (!logged && vanilla.Count > 0)
+        {
+            logged = true;
+            Placement first = vanilla[0];
+            Plugin.Log.LogInfo($"Craft button: anchors {first.AnchorMin}-{first.AnchorMax}, pivot {first.Pivot}, size {first.SizeDelta}, " +
+                               $"position {first.Position}; area {((RectTransform)first.Rect.parent).rect.size}");
+        }
+        Place(extra, 1f);
+    }
+
+    internal void Apply(bool show)
+    {
+        if (show)
+        {
+            foreach (Placement placement in vanilla)
+            {
+                if (placement.Rect != null)
+                {
+                    Place(placement.Rect, -1f);
+                }
+            }
+            Place(extra, 1f);
+        }
+        else if (split)
+        {
+            foreach (Placement placement in vanilla)
+            {
+                if (placement.Rect != null)
+                {
+                    placement.Rect.anchorMin = placement.AnchorMin;
+                    placement.Rect.anchorMax = placement.AnchorMax;
+                    placement.Rect.pivot = placement.Pivot;
+                    placement.Rect.sizeDelta = placement.SizeDelta;
+                    placement.Rect.anchoredPosition = placement.Position;
+                }
+            }
+        }
+        split = show;
+        Ui.SetActive(extra, show);
+    }
+
+    // side -1 for the left half of the area, 1 for the right.
+    private static void Place(RectTransform rect, float side)
+    {
+        if (rect == null || !(rect.parent is RectTransform area))
+        {
+            return;
+        }
+        Vector2 size = area.rect.size;
+        float half = (size.x - Gap) / 2f;
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.sizeDelta = new Vector2(half, size.y);
+        rect.anchoredPosition = new Vector2(side * (half + Gap) / 2f, 0f);
     }
 }

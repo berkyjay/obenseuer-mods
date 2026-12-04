@@ -4,7 +4,7 @@
     <RootNamespace>BulkCraft</RootNamespace>
     <Product>Bulk Craft</Product>
     <Description>Craft all for instant recipes, and Bulk Fill / Bulk Unfill for liquid containers.</Description>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <BepInExPluginGuid>berkyjay.obenseuer.bulkcraft</BepInExPluginGuid>
   </PropertyGroup>
   <ItemGroup>

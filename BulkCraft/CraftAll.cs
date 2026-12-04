@@ -14,8 +14,6 @@ namespace BulkCraft;
 // happen (no power, station busy). Nothing about a run is saved.
 internal sealed class CraftAll : MonoBehaviour
 {
-    private const float Gap = 4f;
-
     private static readonly AccessTools.FieldRef<CraftingBase, Recipe> SelectedRecipe =
         AccessTools.FieldRefAccess<CraftingBase, Recipe>("selectedRecipe");
 
@@ -29,7 +27,7 @@ internal sealed class CraftAll : MonoBehaviour
 
     private RecipeInfoUI info;
     private RectTransform button;
-    private Vector2 fullSize;
+    private SlotSplit split;
     private bool instantRecipe;
 
     private int recipeId;
@@ -51,16 +49,16 @@ internal sealed class CraftAll : MonoBehaviour
     internal void Shown(Recipe recipe)
     {
         button = null;
+        split = null;
         manufacturing station = CraftingBase.currentCraftingBase as manufacturing;
         instantRecipe = recipe != null && recipe.ProcessTime <= 0 && station != null && !station.Autocraft;
         if (!instantRecipe || info.createButtonEnabled == null)
         {
             return;
         }
-        RectTransform craft = (RectTransform)info.createButtonEnabled.transform;
-        fullSize = craft.sizeDelta;
         button = Ui.CloneButton(info.createButtonEnabled, "Craft all button", Press);
         button.gameObject.SetActive(false);
+        split = new SlotSplit(button, info.createButtonEnabled, info.createButtonDisabled, info.createButtonProgress);
         LateUpdate();
     }
 
@@ -228,25 +226,13 @@ internal sealed class CraftAll : MonoBehaviour
     // ingredients), so the split is checked every frame.
     private void LateUpdate()
     {
-        if (button == null || info == null)
+        if (button == null || split == null || info == null)
         {
             return;
         }
         bool running = Running != null;
         bool show = running || (instantRecipe && info.createButtonEnabled != null && info.createButtonEnabled.activeSelf && !info.craftingDisabled);
-        float half = (fullSize.x - Gap) / 2f;
-        foreach (GameObject vanilla in new[] { info.createButtonEnabled, info.createButtonDisabled, info.createButtonProgress })
-        {
-            if (vanilla != null)
-            {
-                RectTransform rect = (RectTransform)vanilla.transform;
-                rect.sizeDelta = show ? new Vector2(half, fullSize.y) : fullSize;
-                rect.anchoredPosition = show ? new Vector2(-(half + Gap) / 2f, 0f) : Vector2.zero;
-            }
-        }
-        button.sizeDelta = new Vector2(half, fullSize.y);
-        button.anchoredPosition = new Vector2((half + Gap) / 2f, 0f);
         Ui.SetLabel(button, running ? $"Stop ({Crafts})" : "Craft all");
-        Ui.SetActive(button, show);
+        split.Apply(show);
     }
 }
