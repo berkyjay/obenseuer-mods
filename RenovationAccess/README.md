@@ -13,8 +13,12 @@ still go in:
   and balcony doors.
 
 The renovation still runs as normal: same time, same price, the same
-construction sounds and bare rooms while it's under way. The mod only removes
-the barriers. It doesn't change your save, so removing it brings the barriers
+construction sounds while it's under way. The mod only removes the barriers.
+For heating, water and electricity work, the game also lays a bare copy of the
+apartment over the real one, which nobody sees without the mod. Once you can
+walk in, the two sets of walls flicker through each other, so the mod hides the
+bare copy too. When the walls themselves are being redone, the bare walls are
+the only walls, so they stay. It doesn't change your save, so removing it brings the barriers
 back.
 
 When a renovation finishes, the game packs up loose items and moves furniture

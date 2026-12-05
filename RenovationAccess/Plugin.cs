@@ -60,19 +60,40 @@ internal static class RemoveApartmentBoards
         {
             return;
         }
+        // The walls stand-in ("... Walls - Under_Construction") carries a whole bare apartment
+        // ("..._Walls_(lvl 0) - Bare", a TenementApartmentPrefabInfo). The game puts it in the first slot being worked
+        // on among electricity, water, heating and walls. Outside the walls slot the apartment's real walls are still
+        // there, and the bare copy sits in the same place and z-fights with them, so it's hidden. In the walls slot
+        // it's the only room, so it stays. Furniture bookkeeping searches inactive children too, so it's unaffected.
+        TenementApartmentPrefabsContent content = __instance.content;
+        string prefabName = gameObject.name.Replace("(Clone)", "");
+        bool duplicateRoom = content != null && content.underConstructionDefault != null
+            && prefabName == content.underConstructionDefault.name && gameObject != content.currentWall;
+
         int hidden = 0;
+        int rooms = 0;
         foreach (Transform child in gameObject.transform)
         {
+            if (!child.gameObject.activeSelf)
+            {
+                continue;
+            }
             string name = child.name;
-            if (child.gameObject.activeSelf && (name.StartsWith("Tenement_window_makeshift") || name.StartsWith("sign_")))
+            if (name.StartsWith("Tenement_window_makeshift") || name.StartsWith("sign_"))
             {
                 child.gameObject.SetActive(false);
                 hidden++;
             }
+            else if (duplicateRoom && child.GetComponent<TenementApartmentPrefabInfo>() != null)
+            {
+                child.gameObject.SetActive(false);
+                rooms++;
+            }
         }
-        if (hidden > 0)
+        if (hidden > 0 || rooms > 0)
         {
-            Plugin.Log.LogInfo($"Apartment {__instance.apartmentNumber}: removed {hidden} boards and signs from {gameObject.name.Replace("(Clone)", "")}");
+            Plugin.Log.LogInfo($"Apartment {__instance.apartmentNumber}: removed {hidden} boards and signs"
+                + (rooms > 0 ? $" and {rooms} duplicate bare room" : "") + $" from {prefabName}");
         }
     }
 }
